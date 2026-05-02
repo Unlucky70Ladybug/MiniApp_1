@@ -5,7 +5,7 @@
 
       <!-- アプリ情報 -->
       <div class="col-md-6">
-        <h5 class="fw-bold">MyHabit Books</h5>
+        <h5 class="fw-bold"><%= t('footer.app_name') %></h5>
         <p class="small">
           読みたい本が見つかる。<br>
           みんなの感想で本を知る。
@@ -17,16 +17,16 @@
         <h6>メニュー</h6>
         <ul class="list-unstyled d-flex w-100">
           <li class="flex-fill text-start">
-            <%= link_to "ホーム", root_path, class: "text-white text-decoration-none" %>
+            <%= link_to t('footer.home'), root_path, class: "text-white text-decoration-none" %>
           </li>
           <li class="flex-fill text-start">
-            <%= link_to "本一覧", "#", class: "text-white text-decoration-none" %>
+            <%= link_to t('common.books'), "#", class: "text-white text-decoration-none" %>
           </li>
           <li class="flex-fill text-start">
-            <%= link_to "お気に入り", "#", class: "text-white text-decoration-none" %>
+            <%= link_to t('common.favorite'), "#", class: "text-white text-decoration-none" %>
           </li>
           <li class="flex-fill text-start">
-            <%= link_to "気になる本", "#", class: "text-white text-decoration-none" %>
+            <%= link_to t('common.interest'), "#", class: "text-white text-decoration-none" %>
           </li>
         </ul>
       </div>

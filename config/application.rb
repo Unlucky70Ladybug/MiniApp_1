@@ -23,5 +23,21 @@ module Myapp
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    config.generators.system_tests = nil
+    config.generators do |g|
+      # ルーティングの記述を加えないようにする設定。
+      g.skip_routes true
+
+      # ヘルパーファイルを自動生成しないようにする設定。
+      g.helper false
+
+      # テストフレームワークを使わないようにする設定。
+      g.test_framework nil
+
+    end
+
+    config.i18n.default_locale = :ja
+    config.time_zone = 'Tokyo'
   end
 end
