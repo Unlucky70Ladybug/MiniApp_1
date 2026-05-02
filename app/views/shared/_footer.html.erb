@@ -13,12 +13,21 @@
       </div>
 
       <!-- リンク -->
-      <div class="col-md-3">
+      <div class="col-md-6">
         <h6>メニュー</h6>
-        <ul class="list-unstyled d-flex gap-4 mb-0">
-          <li><%= link_to "ホーム", root_path, class: "text-white text-decoration-none" %></li>
-          <li><%= link_to "本一覧", "#", class: "text-white text-decoration-none" %></li>
-          <li><%= link_to "お気に入り", "#", class: "text-white text-decoration-none" %></li>
+        <ul class="list-unstyled d-flex w-100">
+          <li class="flex-fill text-start">
+            <%= link_to "ホーム", root_path, class: "text-white text-decoration-none" %>
+          </li>
+          <li class="flex-fill text-start">
+            <%= link_to "本一覧", "#", class: "text-white text-decoration-none" %>
+          </li>
+          <li class="flex-fill text-start">
+            <%= link_to "お気に入り", "#", class: "text-white text-decoration-none" %>
+          </li>
+          <li class="flex-fill text-start">
+            <%= link_to "気になる本", "#", class: "text-white text-decoration-none" %>
+          </li>
         </ul>
       </div>
 
