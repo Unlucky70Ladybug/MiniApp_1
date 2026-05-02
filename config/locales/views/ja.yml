@@ -1,0 +1,16 @@
+ja:
+  common:
+    books: 本一覧
+    favorite: お気に入り本
+    interest: 気になる本
+    home: ホーム
+
+  header:
+    menu: メニュー
+    profile: プロフィール
+    login: ログイン
+    logout: ログアウト
+
+  footer:
+    home: ホーム
+    app_name: MyHabit Books
