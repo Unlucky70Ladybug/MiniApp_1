@@ -8,16 +8,16 @@ class UserSessionsController < ApplicationController
 
     if @user
       session[:user_id] = @user.id
-      redirect_to boards_path #, success: t('user_sessions.create.success')
+      redirect_to root_path, success: t('user_sessions.create.success')
     else
       flash.now[:danger] = t('user_sessions.create.failure')
-      render :new #, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
   def destroy
     logout
-    redirect_to root_path
+    redirect_to root_path, status: :see_other, success: t('user_sessions.destroy.success')
   end
 
 end
