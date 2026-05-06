@@ -2,6 +2,7 @@ ja:
   activerecord:
     models:
       user: ユーザー
+      book: 本
     attributes:
       user:
         email: メールアドレス
@@ -9,3 +10,6 @@ ja:
         password: パスワード
         password_confirmation: パスワード確認
         user_image: ユーザー画像
+      book:
+        title: タイトル
+        author: 作者
