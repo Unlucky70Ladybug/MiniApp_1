@@ -7,4 +7,5 @@ Rails.application.routes.draw do
 
   resources :users, only: [:new, :create]
 
+  resources :books, only: [:new, :index, :create, :show]
 end
