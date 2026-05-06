@@ -4,11 +4,11 @@
       <div class="card-body">
         <div class="d-flex">
           <h4 class="card-title">
-            <%= link_to book.title, "#" %>
+            <%= link_to simple_format(book.title), book_path(book) %>
           </h4>
         </div>
         <ul class="list-inline">
-          <li><i class="bi bi-person"></i><%= book.author %></li>
+          <li><i class="bi bi-person"></i><%= simple_format(book.author) %></li>
         </ul>
       </div>
     </div>
