@@ -5,4 +5,6 @@ class User < ApplicationRecord
   validates :name, presence: true, length: { maximum: 255 }
   validates :email, presence: true, uniqueness: true
 
+  # アップローダークラス(UserImageUploader)をマウント
+  mount_uploader :user_image, UserImageUploader
 end
