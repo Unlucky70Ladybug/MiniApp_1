@@ -56,8 +56,15 @@ ja:
       failure: ユーザー登録に失敗しました
 
   books:
+    new:
+      title: 新規追加
+      to_books_page: 本一覧へ
     show:
       title: コメント詳細
+    create:
+      success: 本の追加が完了しました
+      failure: 本の追加に失敗しました
+
   comments:
     edit:
       title: コメント編集

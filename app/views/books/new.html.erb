@@ -1,0 +1,23 @@
+<% content_for(:title, t('.title')) %>
+<div class="container">
+  <div class="row">
+    <div class="col-md-10 col-lg-8 mx-auto">
+      <h1><%= t('.title') %></h1>
+      <%= form_with model: @book do |f| %>
+        <%= render 'shared/error_messages', object: f.object %>
+        <div class="mb-3">
+          <%= f.label :title, class: "form-label" %>
+          <%= f.text_field :title, class: "form-control" %>
+        </div>
+        <div class="mb-3">
+          <%= f.label :author, class: "form-label" %>
+          <%= f.text_field :author, class: "form-control" %>
+        </div>
+        <%= f.submit class: "btn btn-primary" %>
+      <% end %>
+      <div class='text-center'>
+        <%= link_to t('.to_books_page'), books_path %>
+      </div>
+    </div>
+  </div>
+</div>
