@@ -7,4 +7,6 @@ class User < ApplicationRecord
 
   # アップローダークラス(UserImageUploader)をマウント
   mount_uploader :user_image, UserImageUploader
+
+  has_many :comments
 end
