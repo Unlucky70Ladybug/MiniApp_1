@@ -1,6 +1,6 @@
 class BooksController < ApplicationController
   def new
-
+    @book = Book.new
   end
 
   def index
@@ -8,7 +8,13 @@ class BooksController < ApplicationController
   end
 
   def create
-
+    @book = Book.new(book_params)
+    if @book.save
+      redirect_to books_path, success: t('books.create.success')
+    else
+      flash.now[:danger] = t('books.create.failure')
+      render :new, status: :unprocessable_entity
+    end
   end
 
   def show
@@ -17,4 +23,7 @@ class BooksController < ApplicationController
     @comment  = Comment.new
   end
 
+  def book_params
+    params.require(:book).permit(:title, :author)
+  end
 end
