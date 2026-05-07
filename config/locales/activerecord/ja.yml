@@ -3,6 +3,7 @@ ja:
     models:
       user: ユーザー
       book: 本
+      comment: コメント
     attributes:
       user:
         email: メールアドレス
@@ -13,3 +14,5 @@ ja:
       book:
         title: タイトル
         author: 作者
+      comment:
+        body: コメントを投稿
