@@ -8,6 +8,7 @@ ja:
       not_updated: "%{item}を更新出来ませんでした"
       deleted: "%{item}を削除しました"
     post: コメントを投稿
+    delete_confirm: 削除しますか？
 
   common:
     books: 本一覧
@@ -57,3 +58,6 @@ ja:
   books:
     show:
       title: コメント詳細
+  comments:
+    edit:
+      title: コメント編集

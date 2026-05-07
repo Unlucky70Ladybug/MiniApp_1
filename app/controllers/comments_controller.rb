@@ -9,15 +9,15 @@ class CommentsController < ApplicationController
   end
 
   def edit
-    @book    = Book.find(params[:book_id])
     @comment = current_user.comments.find(params[:id])
+    @book = @comment.book
   end
 
   def update
     @comment = current_user.comments.find(params[:id])
     @book = Book.find(params[:book_id])
     if @comment.update(comment_params)
-      redirect_to book_path(@book), success: t('defaults.flash_message.updated', item: @comment.model_name.human)
+      redirect_to book_path(@book), success: t('defaults.flash_message.updated', item: Comment.model_name.human)
     else
       flash.now[:danger] = t('defaults.flash_message.not_updated', item: @comment.model_name.human)
       render :edit, status: :unprocessable_entity
@@ -25,7 +25,10 @@ class CommentsController < ApplicationController
   end
 
   def destroy
-
+    @comment = current_user.comments.find(params[:id])
+    @comment.destroy!
+    @book = Book.find(params[:book_id])
+    redirect_to book_path(@book), success: t('defaults.flash_message.deleted', item: Comment.model_name.human), status: :see_other
   end
 
   def comment_params
