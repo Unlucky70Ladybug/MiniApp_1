@@ -9,4 +9,9 @@ class User < ApplicationRecord
   mount_uploader :user_image, UserImageUploader
 
   has_many :comments
+  def own?(object)
+    # 左：id（例：1）
+    # 右：object&.user_id（例：1 または nil）
+    id == object&.user_id
+  end
 end
