@@ -13,6 +13,8 @@ class BooksController < ApplicationController
 
   def show
     @book = Book.find(params[:id])
+    @comments = @book.comments.includes(:user).order(created_at: :desc)
+    @comment  = Comment.new
   end
 
 end

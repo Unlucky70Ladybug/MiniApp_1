@@ -1,0 +1,13 @@
+<div class="row mb-3 mt-3" id="comment-form">
+  <div class="col">
+    <%= form_with model: [book, comment] do |f| %>
+      <%= f.label :body %>
+      <% if comment.body.present? %>
+      <%= f.text_area :body, class: "form-control mb-3", rows: "4", placeholder: comment.body %>
+      <% else %>
+      <%= f.text_area :body, class: "form-control mb-3", rows: "4", placeholder: Comment.human_attribute_name(:body) %>
+      <% end %>
+      <%= f.submit t('defaults.post'), class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>

@@ -11,19 +11,21 @@
           <p><%= simple_format(@book.author) %></p>
         </div>
       </article>
+
+      <%# コメントフォーム %>
+      <%= render 'comments/form', comment: @comment, book: @book %>
     </div>
 
     <!-- 右：コメント -->
     <div class="col-lg-7">
-      <h2>コメント</h2>
-
-      <%# コメントフォーム %>
-      <%#= render 'comments/form', comment: @comment, book: @book %>
-
       <table class="table">
         <tbody id="table-comment">
+          <% if @comments.present? %>
           <%# コメント一覧 %>
-          <%#= render @comments %>
+          <%= render @comments, book: @book %>
+          <% else %>
+          <div class="mb-3">コメントがありません</div>
+          <% end %>
         </tbody>
       </table>
     </div>
