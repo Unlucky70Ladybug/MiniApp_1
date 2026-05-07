@@ -22,7 +22,7 @@
         <tbody id="table-comment">
           <% if @comments.present? %>
           <%# コメント一覧 %>
-          <%= render @comments %>
+          <%= render @comments, book: @book %>
           <% else %>
           <div class="mb-3">コメントがありません</div>
           <% end %>
