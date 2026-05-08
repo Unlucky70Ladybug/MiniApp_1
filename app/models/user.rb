@@ -8,7 +8,11 @@ class User < ApplicationRecord
   # アップローダークラス(UserImageUploader)をマウント
   mount_uploader :user_image, UserImageUploader
 
-  has_many :comments
+  has_many :comments, dependent: :destroy
+
+
+  has_many :favorites, dependent: :destroy
+  has_many :favorite_books, through: :favorites, source: :book
 
   def own?(object)
     # 左：id（例：1）

@@ -1,4 +1,5 @@
 <div class="container pt-3">
+  <%= render 'shared/error_messages', object: @favorite if defined?(@favorite) && @favorite.present? %>
   <div class="row">
     <div class="col-lg-10 offset-lg-1">
       <!-- 検索フォーム -->
@@ -20,10 +21,10 @@
       <div class="row">
         <% if @books.present? %>
           <% @books.each do |book| %>
-            <%= render book %>
+            <%= render book, my_favorite_book_ids: @my_favorite_book_ids %>
           <% end %>
         <% else %>
-          <div class="mb-3">掲示板がありません</div>
+          <div class="mb-3"><%= t('.not_have_book') %></div>
         <% end %>
       </div>
     </div>

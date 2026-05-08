@@ -1,15 +1,17 @@
 <div class="col-sm-12 col-lg-4 mb-3">
   <div id="book-id-<%= book.id %>">
-    <div class="card">
-      <div class="card-body">
-        <div class="d-flex">
-          <h4 class="card-title">
-            <%= link_to simple_format(book.title), book_path(book) %>
-          </h4>
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h4 class="card-title">
+          <%= link_to simple_format(book.title), book_path(book) %>
+        </h4>
+        <div class="mt-auto d-flex justify-content-between align-items-end">
+          <div>
+            <i class="bi bi-person"></i>
+            <%= simple_format(book.author) %>
+          </div>
+          <%= render 'shared/favorite', my_favorite_book_ids: my_favorite_book_ids, book: book %>
         </div>
-        <ul class="list-inline">
-          <li><i class="bi bi-person"></i><%= simple_format(book.author) %></li>
-        </ul>
       </div>
     </div>
   </div>
