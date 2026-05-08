@@ -24,7 +24,7 @@
           <%# コメント一覧 %>
           <%= render @comments, book: @book %>
           <% else %>
-          <div class="mb-3">コメントがありません</div>
+          <div class="mb-3"><%= t('.not_have_comment') %></div>
           <% end %>
         </tbody>
       </table>

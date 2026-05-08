@@ -4,7 +4,8 @@ class BooksController < ApplicationController
   end
 
   def index
-    @books = Book.all
+    @books = Book.preload(:favorites)
+    @my_favorite_book_ids = current_user.favorite_books.pluck(:book_id)
   end
 
   def create

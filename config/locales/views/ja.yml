@@ -59,8 +59,11 @@ ja:
     new:
       title: 新規追加
       to_books_page: 本一覧へ
+    index:
+      not_have_book: 登録されている本がありません
     show:
       title: コメント詳細
+      not_have_comment: コメントがありません
     create:
       success: 本の追加が完了しました
       failure: 本の追加に失敗しました
@@ -68,3 +71,12 @@ ja:
   comments:
     edit:
       title: コメント編集
+
+  favorites:
+    index:
+      not_have_book: 登録されている本がありません
+    create:
+      success: お気に入りに追加しました
+      failure: お気に入り登録は9冊までです
+    destroy:
+      success: お気に入りから削除しました

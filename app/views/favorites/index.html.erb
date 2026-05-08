@@ -1,0 +1,16 @@
+<div class="container pt-3">
+  <!-- 掲示板一覧 -->
+  <div class="row">
+    <div class="col-12">
+      <div class="row">
+        <% if @favorite_books.present? %>
+          <% @favorite_books.each do |book| %>
+            <%= render 'books/book', book: book, my_favorite_book_ids: @my_favorite_book_ids %>
+          <% end %>
+        <% else %>
+          <div class="mb-3"><%= t('.not_have_book') %></div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
