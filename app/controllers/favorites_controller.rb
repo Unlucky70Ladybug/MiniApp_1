@@ -21,8 +21,8 @@ class FavoritesController < ApplicationController
   end
 
   def favorites
-    @favorite_books = current_user.favorite_books
-    @my_favorite_book_ids = current_user.favorite_books.pluck(:book_id)
+    @favorite_books =  current_user.favorite_books.preload(:favorites)
+    @my_favorite_book_ids = @favorite_books.pluck(:book_id)
     render 'index'
   end
 end
