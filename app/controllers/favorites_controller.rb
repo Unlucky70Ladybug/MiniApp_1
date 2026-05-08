@@ -17,7 +17,7 @@ class FavoritesController < ApplicationController
   def destroy
     favorite = current_user.favorites.find_by(book_id: params[:id])
     favorite.destroy!
-    redirect_to books_path, status: :see_other, success: t('favorites.destroy.success')
+    redirect_to request.referer, status: :see_other, success: t('favorites.destroy.success')
   end
 
   def favorites

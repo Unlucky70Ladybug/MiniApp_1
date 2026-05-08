@@ -1,27 +1,26 @@
 <div class="container pt-5">
   <div class="row mb-3">
-
-    <!-- 左：本情報 -->
     <div class="col-lg-5">
       <h1><%= t('.title') %></h1>
-
       <article class="card">
         <div class="card-body">
           <h3><%= simple_format(@book.title) %></h3>
-          <p><%= simple_format(@book.author) %></p>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+              <%= simple_format(@book.author) %>
+            </div>
+            <div>
+              <%= render 'shared/favorite', my_favorite_book_ids: @my_favorite_book_ids, book: @book %>
+            </div>
+          </div>
         </div>
       </article>
-
-      <%# コメントフォーム %>
       <%= render 'comments/form', comment: @comment, book: @book %>
     </div>
-
-    <!-- 右：コメント -->
     <div class="col-lg-7">
       <table class="table">
         <tbody id="table-comment">
           <% if @comments.present? %>
-          <%# コメント一覧 %>
           <%= render @comments, book: @book %>
           <% else %>
           <div class="mb-3"><%= t('.not_have_comment') %></div>
@@ -29,6 +28,5 @@
         </tbody>
       </table>
     </div>
-
   </div>
 </div>
