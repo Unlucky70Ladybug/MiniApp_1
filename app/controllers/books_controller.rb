@@ -5,7 +5,7 @@ class BooksController < ApplicationController
 
   def index
     #@books = Book.preload(:favorites)
-    @books = Book.all
+    @books = Book.all.order(title: :asc)
     @my_interest_book_ids = current_user.interest_books.pluck(:book_id)
     @my_favorite_book_ids = current_user.favorite_books.pluck(:book_id)
   end
@@ -24,8 +24,8 @@ class BooksController < ApplicationController
     @book = Book.find(params[:id])
     @comments = @book.comments.includes(:user).order(created_at: :desc)
     @comment  = Comment.new
-    @my_interest_book_ids = current_user.interest_books.pluck(:book_id)
-    @my_favorite_book_ids = current_user.favorite_books.pluck(:book_id)
+    @my_interest_book_ids = current_user.interests.pluck(:book_id)
+    @my_favorite_book_ids = current_user.favorites.pluck(:book_id)
   end
 
   def book_params

@@ -15,7 +15,7 @@ class FavoritesController < ApplicationController
   end
 
   def favorites
-    @favorite_books =  current_user.favorite_books
+    @favorite_books =  current_user.favorite_books.order(title: :asc)
     @my_interest_book_ids = current_user.interest_books.pluck(:book_id)
     @my_favorite_book_ids = current_user.favorite_books.pluck(:book_id)
     render 'index'
