@@ -10,7 +10,10 @@
             <i class="bi bi-person"></i>
             <%= simple_format(book.author) %>
           </div>
-          <%= render 'shared/favorite', my_favorite_book_ids: my_favorite_book_ids, book: book %>
+          <div class="d-flex align-items-center gap-2">
+            <%= render 'shared/favorite', my_favorite_book_ids: @my_favorite_book_ids, book: book %>
+            <%= render 'shared/interest', my_interest_book_ids: @my_interest_book_ids, book: book %>
+          </div>
         </div>
       </div>
     </div>

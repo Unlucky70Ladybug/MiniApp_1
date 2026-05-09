@@ -3,7 +3,7 @@ class Favorite < ApplicationRecord
   validate :favorite_books_limit, on: :create
 
   belongs_to :user
-  belongs_to :book
+  belongs_to :book, counter_cache: :count_of_favorites
 
   private
 

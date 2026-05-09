@@ -14,6 +14,9 @@ class User < ApplicationRecord
   has_many :favorites, dependent: :destroy
   has_many :favorite_books, through: :favorites, source: :book
 
+  has_many :interests, dependent: :destroy
+  has_many :interest_books, through: :interests, source: :book
+
   def own?(object)
     # 左：id（例：1）
     # 右：object&.user_id（例：1 または nil）

@@ -6,4 +6,7 @@ class Book < ApplicationRecord
 
   has_many :favorites, dependent: :destroy
   has_many :favored_users, through: :favorites, source: :user
+
+  has_many :interests, dependent: :destroy
+  has_many :interested_books, through: :interests, source: :user
 end

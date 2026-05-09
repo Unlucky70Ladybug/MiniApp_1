@@ -80,3 +80,12 @@ ja:
       failure: お気に入り登録は9冊までです
     destroy:
       success: お気に入りから削除しました
+
+  interests:
+    index:
+      not_have_book: 登録されている本がありません
+    create:
+      success: 気になる本に追加しました
+      failure: 登録が失敗しました
+    destroy:
+      success: 気になる本から削除しました
