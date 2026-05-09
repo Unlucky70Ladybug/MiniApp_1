@@ -1,7 +1,7 @@
 class InterestsController < ApplicationController
   def create
-    @interest = current_user.interests.build(book_id: params[:book_id])
-    if @interest.save
+    interest = current_user.interests.build(book_id: params[:book_id])
+    if interest.save
       redirect_to request.referer, success: t('interests.create.success')
     else
       redirect_to request.referer, success: t('interests.create.failure')
@@ -15,7 +15,6 @@ class InterestsController < ApplicationController
   end
 
   def interests
-    #　あとで変数名を変更する
     @interest_books = current_user.interest_books
     @my_interest_book_ids = current_user.interest_books.pluck(:book_id)
     @my_favorite_book_ids = current_user.favorite_books.pluck(:book_id)
