@@ -11,6 +11,9 @@
             <%= simple_format(book.author) %>
           </div>
           <%= render 'shared/favorite', my_favorite_book_ids: my_favorite_book_ids, book: book %>
+          
+          <%#= Interest用にこれからする %>
+          <%= render 'shared/interest', my_interest_book_ids: my_interest_book_ids, book: book %>
         </div>
       </div>
     </div>

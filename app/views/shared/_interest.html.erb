@@ -1,0 +1,16 @@
+<div class="d-flex align-items-center gap-2">
+  <% if my_interest_book_ids.include?(book.id) %>
+    <%= link_to interest_path(book),
+        data: { turbo_method: :delete } do %>
+      <i class="bi bi-eye-fill text-danger fs-4"></i>
+    <% end %>
+  <% else %>
+    <%= link_to book_interests_path(book),
+        data: { turbo_method: :post } do %>
+      <i class="bi bi-eye fs-4"></i>
+    <% end %>
+  <% end %>
+  <span class="small text-muted">
+    <%= book.count_of_favorites %>
+  </span>
+</div>

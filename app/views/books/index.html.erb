@@ -21,7 +21,7 @@
       <div class="row">
         <% if @books.present? %>
           <% @books.each do |book| %>
-            <%= render book, my_favorite_book_ids: @my_favorite_book_ids %>
+            <%= render book, my_favorite_book_ids: @my_favorite_book_ids, my_interest_book_ids: @my_interest_book_ids %>
           <% end %>
         <% else %>
           <div class="mb-3"><%= t('.not_have_book') %></div>

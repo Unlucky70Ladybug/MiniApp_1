@@ -12,9 +12,13 @@ Rails.application.routes.draw do
     resources :comments, only: [:create, :edit, :update, :destroy]
 
     resources :favorites, only: [:index, :create, :destroy], shallow: true
-
     collection do
       get :my_favorite, to: 'favorites#favorites'
+    end
+
+    resources :interests, only: [:index, :create, :destroy], shallow: true
+    collection do
+      get :my_interest, to: 'interests#interests'
     end
   end
 end
