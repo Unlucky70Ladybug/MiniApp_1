@@ -50,7 +50,7 @@ https://miniapp-1-hdbf.onrender.com/
 
 ## ER図
 
-![ER図](images/ER図.png)
+<img src="images/er_diagram.png" width="800">
 
 ---
 
