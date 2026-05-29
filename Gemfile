@@ -51,7 +51,7 @@ gem "rubocop"
 gem 'rails-i18n', '~> 8.0'
 
 # 画像をアップロードするため
-gem 'carrierwave', '~> 3.1.2'
+gem 'carrierwave', '~> 3.1.3'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
